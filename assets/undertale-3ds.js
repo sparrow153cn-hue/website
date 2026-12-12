@@ -18,7 +18,9 @@ export const UNDERTALE_3DS_VERSIONS = {
 const PATCHED_DATA_FILE = 'data.win';
 export const UNDERTALE_BASE_CIA = 'UNDERTALE.cia';
 export const UNDERTALE_CIA_FILE_NAME = 'UNDERTALE.cia';
-const IGNORED_CHECKSUM_ENTRIES = new Set(['checksum.sh', 'checksums.json']);
+// steam_api.dll varies between Steam builds and is never used on 3DS, so it is
+// neither checksum-verified nor reported as missing.
+const IGNORED_CHECKSUM_ENTRIES = new Set(['checksum.sh', 'checksums.json', 'steam_api.dll']);
 
 function patchAssetUrl(name) {
   const url = new URL(name, patchBaseUrl);
